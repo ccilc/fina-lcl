@@ -125,12 +125,11 @@
             <div class="field">
               <label>{{ t("personalLoan.loanPurpose") }}</label>
               <select v-model="form.loanPurpose" required>
-                <option value="voiture">{{ t("personalLoan.purposeCar") }}</option>
-                <option value="travaux">{{ t("personalLoan.purposeWorks") }}</option>
-                <option value="projet_professionnel">{{ t("personalLoan.purposeProfessional") }}</option>
-                <option value="etudes">{{ t("personalLoan.purposeStudies") }}</option>
-                <option value="voyages">{{ t("personalLoan.purposeTravel") }}</option>
-                <option value="mariage">{{ t("personalLoan.purposeWedding") }}</option>
+                <option value="business_entrepreneurial">{{ t("personalLoan.purposeBusiness") }}</option>
+                <option value="activite_generatrice_revenus">{{ t("personalLoan.purposeAgr") }}</option>
+                <option value="achat_maison_travaux">{{ t("personalLoan.purposeHousing") }}</option>
+                <option value="vacances">{{ t("personalLoan.purposeVacances") }}</option>
+                <option value="projet_humanitaire">{{ t("personalLoan.purposeHumanitaire") }}</option>
                 <option value="autre">{{ t("personalLoan.purposeOther") }}</option>
               </select>
             </div>
@@ -204,7 +203,7 @@ const form = reactive<PersonalLoanForm>({
   seniority: "",
   loanAmount: 10000,
   loanDurationMonths: 36,
-  loanPurpose: "voiture",
+  loanPurpose: "business_entrepreneurial",
   loanPurposeOther: "",
   consentDataUsage: false,
   consentMarketing: false,

@@ -22,6 +22,8 @@ export async function submitAccountRequest(payload: AccountRequestForm): Promise
 export async function simulateSavings(payload: {
   monthlyAmount: number;
   durationMonths: number;
+  productType?: "epargne_libre" | "epargne_bloquee";
+  lockDurationMonths?: number;
   interestRate?: number;
   email?: string;
 }): Promise<SavingsSimulationResponse> {

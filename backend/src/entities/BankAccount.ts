@@ -28,9 +28,13 @@ export class BankAccount {
   @Column()
   userId!: string;
 
-  // Numéro de compte généré (ex : FINA-2024-000123)
+  // Numéro de compte interne généré (ex : ALTIS-2024-000123)
   @Column({ unique: true })
   accountNumber!: string;
+
+  // IBAN fictif généré pour l'affichage (RIB, formulaires de virement)
+  @Column({ unique: true })
+  iban!: string;
 
   @Column({ type: "varchar" })
   productType!: AccountProductType;

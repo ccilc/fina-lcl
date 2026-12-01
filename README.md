@@ -1,4 +1,4 @@
-# FINA LCL — Site de prêt en ligne
+# ALTIS BANK — Site de prêt en ligne
 
 > **Note sur le périmètre fonctionnel** : la fonctionnalité "virement avec blocage automatique à 99% des fonds" demandée initialement n'a pas été implémentée telle quelle, car ce mécanisme correspond au schéma classique des arnaques au crédit en ligne (le client voit un prêt "crédité" mais 99% des fonds restent "bloqués", ce qui sert habituellement à réclamer de faux frais de déblocage). À la place, ce projet implémente un circuit transparent et légitime : crédit normal du prêt approuvé sur le compte interne du client, puis demande de virement externe soumise à validation manuelle standard (comme tout virement bancaire réel), sans blocage arbitraire ni frais cachés.
 
@@ -15,7 +15,7 @@ contact), avec **traduction automatique dans n'importe quelle langue**.
 | Frontend  | Vue 3, TypeScript, Vue Router, vue-i18n, Axios |
 
 ```
-fina-lcl/
+altis-bank/
 ├── backend/     # API REST (Express + TypeORM + MySQL)
 └── frontend/    # Application Vue 3 (Vue CLI)
 ```
@@ -45,13 +45,13 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USERNAME=root
 DB_PASSWORD=votre_mot_de_passe
-DB_DATABASE=fina_lcl
+DB_DATABASE=altis_bank
 ```
 
 Créez la base de données (si elle n'existe pas encore) :
 
 ```sql
-CREATE DATABASE fina_lcl CHARACTER SET utf8mb4;
+CREATE DATABASE altis_bank CHARACTER SET utf8mb4;
 ```
 
 ### Lancer le backend (les commandes demandées)
@@ -84,7 +84,7 @@ node dist/seed.js
 ```
 
 Identifiants par défaut (modifiables dans `.env`) :
-- Email : `admin@finalcl.com`
+- Email : `admin@altisbank.com`
 - Mot de passe : `ChangeMoi123!`
 
 L'API d'authentification est disponible sur `POST /api/auth/login` et renvoie un token
@@ -155,7 +155,7 @@ elle sera générée automatiquement au premier affichage.
 - **Investissements & Bourse** : ouverture de compte investissement (profil de
   risque) + inscription à un webinaire
 - **FAQ** dynamique (alimentée par l'API, traduite automatiquement)
-- **Fondation FINA LCL**
+- **Fondation ALTIS BANK**
 - **Contact**
 - **Sélecteur de langue** disponible sur toutes les pages
 

@@ -12,7 +12,7 @@ import { User } from "./User";
 export type TransferStatus = "en_attente" | "validee" | "rejetee";
 
 /**
- * Demande de virement externe depuis un compte interne FINA LCL vers la
+ * Demande de virement externe depuis un compte interne ALTIS BANK vers la
  * banque personnelle du client. Comme pour tout virement bancaire réel,
  * la demande passe par une validation manuelle (contrôle de conformité)
  * avant exécution. Aucun mécanisme de blocage arbitraire d'un pourcentage

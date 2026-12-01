@@ -3,7 +3,7 @@ import api from "@/services/api";
 import type { AuthUser, LoginForm, RegisterForm } from "@/types/api";
 
 const TOKEN_KEY = "cfc_admin_token"; // conservé pour compatibilité avec services/api.ts
-const USER_KEY = "fina_lcl_user";
+const USER_KEY = "altis_bank_user";
 
 interface AuthState {
   user: AuthUser | null;

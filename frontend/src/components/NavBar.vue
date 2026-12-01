@@ -2,7 +2,7 @@
   <header class="navbar">
     <div class="container navbar__inner">
       <router-link to="/" class="navbar__brand">
-        🌸 {{ t("common.brand") }}
+        {{ t("common.brand") }}
       </router-link>
 
       <nav class="navbar__links" :class="{ 'navbar__links--open': open }">

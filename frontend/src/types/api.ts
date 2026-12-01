@@ -181,3 +181,90 @@ export interface ApiMessage {
   message: string;
   id?: string;
 }
+
+export interface Beneficiary {
+  id: string;
+  userId: string;
+  fullName: string;
+  iban: string;
+  currency: string;
+  createdAt: string;
+}
+
+export interface BeneficiaryForm {
+  fullName: string;
+  iban: string;
+  currency?: string;
+}
+
+export interface CardOppositionForm {
+  itemType: "carte" | "chequier";
+  reason: "vol" | "perte" | "fraude_internet";
+  permanentBlock: boolean;
+}
+
+export interface CardOppositionItem extends CardOppositionForm {
+  id: string;
+  userId: string;
+  status: "en_attente" | "traitee";
+  createdAt: string;
+}
+
+export interface StockOrderForm {
+  side: "achat" | "vente";
+  assetQuery: string;
+  quantity: number;
+  orderType: "marche" | "limite";
+}
+
+export interface StockOrderItem extends StockOrderForm {
+  id: string;
+  userId: string;
+  status: "nouveau" | "en_cours" | "approuve" | "refuse";
+  createdAt: string;
+}
+
+export interface LoanModulationForm {
+  loanKind: "personnel" | "professionnel";
+  loanId: string;
+  action: "augmenter" | "diminuer";
+  requestedMonthlyPayment: number;
+}
+
+export interface LoanModulationItem extends LoanModulationForm {
+  id: string;
+  userId: string;
+  originalMonthlyPayment: number;
+  status: "nouveau" | "en_cours" | "approuve" | "refuse";
+  createdAt: string;
+}
+
+export interface ProjectApplicationForm {
+  referentFullName: string;
+  birthDate: string;
+  organizationName?: string;
+  email: string;
+  phone: string;
+  category: "humanitaire" | "novateur";
+  innovationDomain?: "sante" | "bien_etre_mental" | "agr";
+  projectTitle: string;
+  summary: string;
+  measurableImpact?: string;
+  budgetFile?: File | null;
+  presentationFile?: File | null;
+}
+
+export interface ProjectApplicationItem {
+  id: string;
+  referentFullName: string;
+  email: string;
+  category: "humanitaire" | "novateur";
+  innovationDomain?: string;
+  projectTitle: string;
+  reference: string;
+  status: "nouveau" | "en_cours" | "approuve" | "refuse";
+  createdAt: string;
+  userId?: string | null;
+  budgetFileName?: string;
+  presentationFileName?: string;
+}

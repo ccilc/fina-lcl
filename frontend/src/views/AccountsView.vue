@@ -104,12 +104,22 @@
             <input v-model.number="savingsForm.monthlyAmount" type="number" min="1" required />
           </div>
           <div class="field">
+            <label>{{ t("accounts.productType") }}</label>
+            <select v-model="savingsForm.productType">
+              <option value="epargne_libre">{{ t("accounts.productEpargneLibre") }}</option>
+              <option value="epargne_bloquee">{{ t("accounts.productEpargneBloquee") }}</option>
+            </select>
+          </div>
+          <div class="field">
             <label>{{ t("accounts.durationMonths") }}</label>
             <input v-model.number="savingsForm.durationMonths" type="number" min="1" max="360" required />
           </div>
           <div class="field">
             <label>{{ t("accounts.interestRate") }}</label>
-            <input v-model.number="savingsForm.interestRate" type="number" step="0.1" min="0" />
+            <!-- Le taux est déterminé automatiquement dès que la durée (et le
+                 type de produit) sont renseignés : l'utilisateur n'a plus à
+                 le choisir lui-même. -->
+            <input :value="simulatorRate !== null ? `${simulatorRate} %` : '—'" type="text" readonly disabled />
           </div>
           <button class="btn btn--accent" type="submit" :disabled="savingsLoading">
             {{ savingsLoading ? t("common.loading") : t("accounts.calculate") }}
@@ -191,15 +201,31 @@ async function onSubmitAccount() {
 const savingsForm = reactive({
   monthlyAmount: 100,
   durationMonths: 60,
-  interestRate: 2.5,
+  productType: "epargne_libre" as "epargne_libre" | "epargne_bloquee",
 });
 const savingsResult = ref<SavingsSimulationResponse | null>(null);
 const savingsLoading = ref(false);
 
+// Taux appliqué automatiquement dès que la durée (et le type de produit)
+// sont renseignés, selon la grille publiée par le serveur — aucune saisie
+// manuelle du taux n'est possible.
+const simulatorRate = computed(() => {
+  if (!rateGrid.value) return null;
+  if (savingsForm.productType === "epargne_libre") return rateGrid.value.freeSavingsRate;
+  const months = savingsForm.durationMonths ?? 0;
+  const tier = [...rateGrid.value.blockedSavingsTiers].reverse().find((t2) => months >= t2.minMonths);
+  return tier ? tier.rate : null;
+});
+
 async function onSimulateSavings() {
   savingsLoading.value = true;
   try {
-    savingsResult.value = await simulateSavings(savingsForm);
+    savingsResult.value = await simulateSavings({
+      monthlyAmount: savingsForm.monthlyAmount,
+      durationMonths: savingsForm.durationMonths,
+      productType: savingsForm.productType,
+      lockDurationMonths: savingsForm.productType === "epargne_bloquee" ? savingsForm.durationMonths : undefined,
+    });
   } finally {
     savingsLoading.value = false;
   }

@@ -55,3 +55,31 @@ export async function rejectTransfer(id: string): Promise<ApiMessage> {
   const { data } = await api.patch<ApiMessage>(`/admin/transfers/${id}/reject`);
   return data;
 }
+
+export interface BankAccountWithOwner {
+  id: string;
+  accountNumber: string;
+  iban: string;
+  productType: string;
+  balance: number;
+  interestRate: number;
+  ownerName: string;
+  ownerEmail: string;
+}
+
+export async function listAllBankAccounts(): Promise<BankAccountWithOwner[]> {
+  const { data } = await api.get<BankAccountWithOwner[]>("/admin/bank-accounts");
+  return data;
+}
+
+export async function depositToAccount(
+  accountId: string,
+  amount: number,
+  reason: string
+): Promise<ApiMessage> {
+  const { data } = await api.post<ApiMessage>(`/admin/bank-accounts/${accountId}/deposit`, {
+    amount,
+    reason,
+  });
+  return data;
+}

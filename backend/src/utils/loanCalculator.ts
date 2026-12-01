@@ -134,12 +134,12 @@ export function estimateIndicativeRate(loanType: "personnel" | "professionnel"):
  * blocage est longue, meilleur est le taux proposé au client.
  */
 export function estimateBlockedSavingsRate(lockDurationMonths: number): number {
-  if (lockDurationMonths >= 60) return 5.5; // 5 ans et plus
-  if (lockDurationMonths >= 36) return 4.5; // 3 à 5 ans
-  if (lockDurationMonths >= 24) return 3.8; // 2 à 3 ans
-  if (lockDurationMonths >= 12) return 3.0; // 1 à 2 ans
-  if (lockDurationMonths >= 6) return 2.0; // 6 à 12 mois
-  return 1.2; // moins de 6 mois
+  if (lockDurationMonths >= 60) return 8.5; // 60 mois et plus
+  if (lockDurationMonths >= 36) return 6; // 36 à 59 mois
+  if (lockDurationMonths >= 24) return 5; // 24 à 35 mois
+  if (lockDurationMonths >= 12) return 5; // 12 à 23 mois
+  if (lockDurationMonths >= 6) return 4; // 6 à 11 mois
+  return 2.5; // 0 à 5 mois
 }
 
 /** Taux indicatif pour l'épargne libre (disponible à tout moment). */

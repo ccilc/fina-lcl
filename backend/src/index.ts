@@ -15,6 +15,11 @@ import faqRoutes from "./routes/faqRoutes";
 import adminRoutes from "./routes/adminRoutes";
 import bankAccountRoutes from "./routes/bankAccountRoutes";
 import transferRoutes from "./routes/transferRoutes";
+import beneficiaryRoutes from "./routes/beneficiaryRoutes";
+import cardOppositionRoutes from "./routes/cardOppositionRoutes";
+import stockOrderRoutes from "./routes/stockOrderRoutes";
+import loanModulationRoutes from "./routes/loanModulationRoutes";
+import foundationRoutes from "./routes/foundationRoutes";
 
 async function bootstrap() {
   await AppDataSource.initialize();
@@ -27,7 +32,7 @@ async function bootstrap() {
   app.use(express.urlencoded({ extended: true }));
 
   app.get("/api/health", (req, res) => {
-    res.json({ status: "ok", service: "fina-lcl-backend" });
+    res.json({ status: "ok", service: "altis-bank-backend" });
   });
 
   app.use("/api/auth", authRoutes);
@@ -40,12 +45,17 @@ async function bootstrap() {
   app.use("/api/admin", adminRoutes);
   app.use("/api/bank-accounts", bankAccountRoutes);
   app.use("/api/transfers", transferRoutes);
+  app.use("/api/beneficiaries", beneficiaryRoutes);
+  app.use("/api/card-oppositions", cardOppositionRoutes);
+  app.use("/api/stock-orders", stockOrderRoutes);
+  app.use("/api/loan-modulations", loanModulationRoutes);
+  app.use("/api/foundation-projects", foundationRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
 
   app.listen(env.port, () => {
-    console.log(`🚀 FINA LCL API démarrée sur http://localhost:${env.port}`);
+    console.log(`🚀 ALTIS BANK API démarrée sur http://localhost:${env.port}`);
   });
 }
 

@@ -5,12 +5,11 @@ export type EmploymentStatus = "salarie" | "independant" | "retraite" | "autre";
 export type ApplicationStatus = "nouveau" | "en_cours" | "approuve" | "refuse";
 
 export type LoanPurpose =
-  | "voiture"
-  | "travaux"
-  | "projet_professionnel"
-  | "etudes"
-  | "voyages"
-  | "mariage"
+  | "business_entrepreneurial"
+  | "activite_generatrice_revenus"
+  | "achat_maison_travaux"
+  | "vacances"
+  | "projet_humanitaire"
   | "autre";
 
 export type CardType = "classique" | "gold" | "premium";

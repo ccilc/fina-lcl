@@ -16,6 +16,13 @@
           </div>
 
           <div class="field">
+            <label>{{ t("simulator.currencyLabel") }}</label>
+            <select v-model="currency">
+              <option v-for="code in CURRENCIES" :key="code" :value="code">{{ code }}</option>
+            </select>
+          </div>
+
+          <div class="field">
             <label>{{ t("simulator.amountLabel") }}</label>
             <input
               v-model.number="form.amount"
@@ -119,10 +126,13 @@ import { useI18n } from "vue-i18n";
 import FormAlert from "@/components/FormAlert.vue";
 import { simulateLoan } from "@/services/loanService";
 import type { LoanSimulationResponse } from "@/types/api";
+import { CURRENCIES, formatAmount, type CurrencyCode } from "@/utils/currency";
 
 const { t } = useI18n();
 
 const MAX_DURATION_MONTHS = 240;
+
+const currency = ref<CurrencyCode>("EUR");
 
 const form = reactive({
   amount: 20000,
@@ -143,7 +153,10 @@ const displayedSchedule = computed(() => {
 
 function formatCurrency(value: number | undefined) {
   if (value === undefined || value === null) return "-";
-  return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value) + " €";
+  // Le montant est saisi directement dans la devise choisie : on ne fait
+  // qu'afficher le bon symbole, sans conversion (l'utilisateur simule un
+  // prêt "de 20 000 $", pas une conversion d'un montant en euros).
+  return formatAmount(value, currency.value);
 }
 
 async function runSimulation() {

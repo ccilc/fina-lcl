@@ -18,7 +18,7 @@ async function seed() {
   const admin = repo.create({
     email: env.adminSeed.email,
     passwordHash,
-    fullName: "Administrateur FINA LCL",
+    fullName: "Administrateur ALTIS BANK",
     role: "admin",
     status: "actif",
   });

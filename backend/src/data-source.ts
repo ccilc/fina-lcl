@@ -14,6 +14,11 @@ import { ContactMessage } from "./entities/ContactMessage";
 import { BankAccount } from "./entities/BankAccount";
 import { AccountTransaction } from "./entities/AccountTransaction";
 import { TransferRequest } from "./entities/TransferRequest";
+import { Beneficiary } from "./entities/Beneficiary";
+import { CardOpposition } from "./entities/CardOpposition";
+import { StockOrder } from "./entities/StockOrder";
+import { LoanModulationRequest } from "./entities/LoanModulationRequest";
+import { ProjectApplication } from "./entities/ProjectApplication";
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -41,6 +46,11 @@ export const AppDataSource = new DataSource({
     BankAccount,
     AccountTransaction,
     TransferRequest,
+    Beneficiary,
+    CardOpposition,
+    StockOrder,
+    LoanModulationRequest,
+    ProjectApplication,
   ],
   migrations: ["dist/migrations/*.js"],
   subscribers: [],

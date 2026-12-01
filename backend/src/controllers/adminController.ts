@@ -7,7 +7,7 @@ import { PersonalLoanApplication } from "../entities/PersonalLoanApplication";
 import { ProfessionalLoanApplication } from "../entities/ProfessionalLoanApplication";
 import { AccountTransaction } from "../entities/AccountTransaction";
 import { AuthenticatedRequest } from "../middleware/auth";
-import { generateAccountNumber } from "../utils/accountNumber";
+import { generateAccountNumber, generateFakeIban } from "../utils/accountNumber";
 
 // ---------- Gestion des comptes clients ----------
 
@@ -76,6 +76,7 @@ export async function approveAccountRequest(req: AuthenticatedRequest, res: Resp
   const bankAccount = accountRepo.create({
     userId: request.userId,
     accountNumber: generateAccountNumber(),
+    iban: generateFakeIban(),
     productType: request.productType,
     balance: 0,
     interestRate: request.proposedInterestRate ?? 0,
@@ -155,7 +156,7 @@ export async function approvePersonalLoan(req: AuthenticatedRequest, res: Respon
   res.json({
     message: account
       ? "Prêt approuvé et crédité sur le compte courant du client."
-      : "Prêt approuvé. Le client n'a pas encore de compte courant actif chez FINA LCL : les fonds ne peuvent pas être crédités automatiquement pour le moment.",
+      : "Prêt approuvé. Le client n'a pas encore de compte courant actif chez ALTIS BANK : les fonds ne peuvent pas être crédités automatiquement pour le moment.",
     creditedAccount: account,
   });
 }
@@ -188,7 +189,7 @@ export async function approveProfessionalLoan(req: AuthenticatedRequest, res: Re
   res.json({
     message: account
       ? "Prêt approuvé et crédité sur le compte courant du client."
-      : "Prêt approuvé. Le client n'a pas encore de compte courant actif chez FINA LCL : les fonds ne peuvent pas être crédités automatiquement pour le moment.",
+      : "Prêt approuvé. Le client n'a pas encore de compte courant actif chez ALTIS BANK : les fonds ne peuvent pas être crédités automatiquement pour le moment.",
     creditedAccount: account,
   });
 }
